@@ -14,7 +14,7 @@
         "@iobroker/dm-utils": "^3.2.1",
         "@iobroker/dm-widgets": "^2.0.1",
         "@iobroker/eslint-config": "^2.3.4",
-        "@iobroker/gui-components": "^10.4.7",
+        "@iobroker/gui-components": "^10.4.10",
         "@iobroker/json-config": "^10.1.24",
         "@iobroker/types": "^7.2.5",
         "@module-federation/runtime": "^2.9.3",
