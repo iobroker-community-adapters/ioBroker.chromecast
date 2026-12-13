@@ -222,10 +222,10 @@ export class PersistentPlayer extends EventEmitter {
                                 let started = false;
                                 let timeout: ioBroker.Timeout | undefined;
 
+                                // The caller removes the status listener
                                 const finish = (): void => {
                                     this.timers.clearTimeout(timeout);
                                     timeout = undefined;
-                                    this.removeListener(this.EVENT_STATUS, announcementCheckStatus);
                                     // Reset the original volume if required
                                     if (urlOptions?.volume !== undefined) {
                                         void this.client.setVolumePromise(currentVolume);
@@ -252,6 +252,7 @@ export class PersistentPlayer extends EventEmitter {
                                         );
                                     if (endedAfterStart || endedIdle) {
                                         this.log.info(`${this.name} - Finished playing announcement`);
+                                        this.removeListener(this.EVENT_STATUS, announcementCheckStatus);
                                         finish();
                                     }
                                 };
@@ -261,6 +262,7 @@ export class PersistentPlayer extends EventEmitter {
                                 timeout = this.timers.setTimeout(() => {
                                     timeout = undefined;
                                     this.log.warn(`${this.name} - No end of announcement detected, giving up`);
+                                    this.removeListener(this.EVENT_STATUS, announcementCheckStatus);
                                     finish();
                                 }, ANNOUNCEMENT_TIMEOUT);
                             }),
