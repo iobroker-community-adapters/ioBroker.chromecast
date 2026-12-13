@@ -95,6 +95,7 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
 - (GermanBluefox) Used adapter timers in the cast classes and added dependabot entries for src-devices/src-webcomponents [#569]
 - (Brainbug01) Failed reconnects (e.g. while a speaker restarts) are logged as debug; one warning when a device is not reachable for 60 seconds [#583]
 - (Brainbug01) Fixed: the adapter gave up after 100 attempts, so a device added by hand (e.g. a TV that was off for hours) stayed offline; a device that drops connections at once is no longer reconnected without a pause
+- (GermanBluefox) Added the state `status.unreachable` (role `indicator.maintenance.unreach`, the inverse of `status.connected`) for the type detector [#592]
 
 ### 4.3.0 (2026-11-20)
 - (copilot) Adapter requires node.js >= 22.19.0 now

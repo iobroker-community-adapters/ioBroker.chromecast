@@ -266,6 +266,15 @@ export class ChromecastDevice {
                 role: 'indicator.reachable',
                 desc: 'ioBroker adapter connected to Chromecast. Writing to this state will trigger a disconnect followed by a connect (this might fail).',
             },
+            'status.unreachable': {
+                name: `${channels.status.name as string} unreachable`,
+                def: true,
+                type: 'boolean',
+                read: true,
+                write: false,
+                role: 'indicator.maintenance.unreach',
+                desc: 'ioBroker adapter not connected to Chromecast (the inverse of status.connected)',
+            },
             'status.playing': {
                 name: `${channels.status.name as string} playing`,
                 def: false,
@@ -681,11 +690,13 @@ export class ChromecastDevice {
     private async disconnectedMediaPlayer(): Promise<void> {
         // Set connected status to false
         await this.adapter.setStateAsync(`${this.id}.status.connected`, { val: false, ack: true });
+        await this.adapter.setStateAsync(`${this.id}.status.unreachable`, { val: true, ack: true });
     }
 
     private async connectedMediaPlayer(): Promise<void> {
         // Set connected status to true
         await this.adapter.setStateAsync(`${this.id}.status.connected`, { val: true, ack: true });
+        await this.adapter.setStateAsync(`${this.id}.status.unreachable`, { val: false, ack: true });
     }
 
     private async updateClientStatus(status: CastClientStatus): Promise<void> {

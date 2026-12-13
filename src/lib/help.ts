@@ -46,8 +46,8 @@ Control:
 - player.repeatMode: 0 none, 1 all, 2 one. player.shuffleMode = true: shuffle (sets repeat mode all); false: off.
 - enabled: false = the adapter leaves this device alone (a setting, not for agents).
 What plays (read):
-- status.connected: the adapter is connected to the device. status.isStandBy, status.isActiveInput: the TV is in
-  standby / shows the Chromecast input (HDMI devices only).
+- status.connected: the adapter is connected to the device (status.unreachable is the inverse).
+  status.isStandBy, status.isActiveInput: the TV is in standby / shows the Chromecast input (HDMI devices only).
 - status.displayName: the app that casts (e.g. Default Media Receiver, Spotify, YouTube; Backdrop = idle screen),
   status.text: its status text, status.appId.
 - status.playerState: playing, paused, buffering, idle or stop. player.state: 1 play (also buffering), 0 pause, 2 stop
