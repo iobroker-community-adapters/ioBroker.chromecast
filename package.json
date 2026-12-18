@@ -62,6 +62,7 @@
   "scripts": {
     "build": "npm run build:ts && npm run build:front",
     "build:ts": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build:ts",
     "watch": "tsc -p tsconfig.build.json --watch",
     "check": "tsc -p tsconfig.json --noEmit",
     "build:devices": "node tasks.mts --devices",

@@ -90,6 +90,7 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
 ## Changelog
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Log the URL sent to the device and the result of the load request (#612)
+- (GermanBluefox) `npm pack` of a git checkout compiles the adapter first, so the tarball can be started again (#614)
 
 ### 4.3.1 (2026-12-13)
 - (GermanBluefox) Fixed: the volume of an announcement was reset immediately when nothing was playing (#330)

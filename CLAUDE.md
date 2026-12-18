@@ -38,7 +38,9 @@ npm run release-patch                     # @alcalzone/release-script, moves REA
 
 There is deliberately **no `prepare` script** — `npm ci`/`npm install` does not build. Because `build/` is neither
 committed nor built on install, `common.nogit` is `true` in `io-package.json`: the adapter can only be installed from
-npm, not from GitHub. The integration test requires that **no** js-controller is running on the machine, otherwise it
+npm, not from GitHub. `prepack` runs `build:ts`, so `npm pack` / `npm publish` of a fresh checkout contain `build/`
+(without it js-controller logs "cannot find start file!", #614); npm runs `prepack` only for pack and publish, never on
+install. The integration test requires that **no** js-controller is running on the machine, otherwise it
 aborts with "JS-Controller is already running!". There is no gulp: `npm run build` (that is what CI
 runs) is `tsc` plus `tasks.mts` (run by node directly, type stripping), which builds the two front-ends with
 `@iobroker/build-tools`; the vis widgets in `widgets/` are static files. The front-end output is still committed: run
