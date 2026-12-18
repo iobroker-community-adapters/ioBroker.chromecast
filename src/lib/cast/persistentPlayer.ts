@@ -14,6 +14,9 @@ const STATUS_QUERY_TIME = 30000;
 /** Maximal time (ms) to wait for the end of an announcement, then the volume is restored anyway */
 const ANNOUNCEMENT_TIMEOUT = 5 * 60000;
 
+/** What the load request is for (only for the log) */
+export type LoadKind = 'url2play' | 'announcement';
+
 /** Announcement as JSON: `{ "url": "http://...", "volume": 40 }` */
 interface AnnouncementOptions {
     url?: string;
@@ -56,13 +59,13 @@ export class PersistentPlayer extends EventEmitter {
     }
 
     /** Plays the URL (a media file, a stream or a playlist) as a new queue */
-    playUrl(url: string, options?: PlayOptions): Promise<void> {
+    playUrl(url: string, options?: PlayOptions, kind: LoadKind = 'url2play'): Promise<void> {
         this.log.info(`${this.name} - Try to play url - ${url}`);
 
         this.playlist.destroy();
         this.playlist = new Playlist(this.name, this, this.log);
 
-        return this.playlist.addUrlPromise(url, options).catch(err => {
+        return this.playlist.addUrlPromise(url, options, kind).catch(err => {
             this.log.error(`${this.name} - Error playing playlist - ${err.stack}`);
             throw err;
         });
@@ -132,6 +135,8 @@ export class PersistentPlayer extends EventEmitter {
             ? (this.playlist.getIndexForId(options.insertBefore) as number)
             : // the items have been inserted already in the local playlist
               this.playlist.getAll().length - items.length;
+
+        this.logLoadItems('queueInsert', 'announcement', items);
 
         return this.getConnectedPlayerPromise()
             .then(player => this.playerActionPromise('queueInsert', cb => player.queueInsert(items, options, cb)))
@@ -214,7 +219,7 @@ export class PersistentPlayer extends EventEmitter {
                         : Promise.resolve();
 
                 return setVolumePromise
-                    .then(() => this.playUrl(announcementUrl, options))
+                    .then(() => this.playUrl(announcementUrl, options, 'announcement'))
                     .then(
                         playUrlResult =>
                             new Promise(resolve => {
@@ -432,17 +437,30 @@ export class PersistentPlayer extends EventEmitter {
     }
 
     /** Loads the items as the new queue of the device */
-    queueLoadPromise(list: CastQueueItem[], options: Record<string, unknown>): Promise<void> {
+    queueLoadPromise(
+        list: CastQueueItem[],
+        options: Record<string, unknown>,
+        kind: LoadKind = 'url2play',
+    ): Promise<void> {
         return this.getDefaultPlayerPromise().then(
             () =>
                 new Promise<void>((resolve, reject) => {
-                    const errorCallback = (err?: Error): void => reject(err || new Error('Unexpected close'));
+                    const errorCallback = (err?: Error): void => {
+                        this.log.debug(`${this.name} - Load request (${kind}) failed - ${err || 'Unexpected close'}`);
+                        reject(err || new Error('Unexpected close'));
+                    };
 
                     this.log.info(`${this.name} - Try to play playlist with ${list.length} items`);
+                    this.logLoadItems('queueLoad', kind, list);
                     this.player!.queueLoad(list, options, (err, status) => {
                         if (err) {
+                            this.removeListener(this.EVENT_DISCONNECTED, errorCallback);
                             errorCallback(err);
                         } else {
+                            const pStatus = status as CastPlayerStatus | undefined;
+                            this.log.debug(
+                                `${this.name} - Load request (${kind}) accepted - playerState: ${pStatus?.playerState}, idleReason: ${pStatus?.idleReason}, contentId: ${pStatus?.media?.contentId}`,
+                            );
                             this.log.info(`${this.name} - Playing playlist with ${list.length} items`);
                             this.playerStatus(status as CastPlayerStatus);
                             resolve();
@@ -566,6 +584,14 @@ export class PersistentPlayer extends EventEmitter {
 
         this.emit(this.EVENT_STATUS, this.status, this.previousStatus);
         if (
+            status?.playerState === 'IDLE' &&
+            status.idleReason === 'ERROR' &&
+            (this.previousStatus?.playerState !== 'IDLE' || this.previousStatus.idleReason !== 'ERROR')
+        ) {
+            // The device accepted the load request, but could not play the media
+            this.log.warn(`${this.name} - Device stopped with an error - ${this.status?.media?.contentId}`);
+        }
+        if (
             this.status &&
             this.status.playerState === 'PLAYING' &&
             (this.previousStatus === undefined || this.status.playerState !== this.previousStatus.playerState)
@@ -598,6 +624,15 @@ export class PersistentPlayer extends EventEmitter {
                 reject(new Error('Could not connect after 10 seconds'));
             }, 10000);
         });
+    }
+
+    /** Logs the URLs sent to the device (to compare successful and failed attempts) */
+    private logLoadItems(request: string, kind: LoadKind, items: CastQueueItem[]): void {
+        for (const item of items) {
+            this.log.debug(
+                `${this.name} - Send ${request} (${kind}) - contentId: ${item.media?.contentId}, contentType: ${item.media?.contentType}, streamType: ${item.media?.streamType}`,
+            );
+        }
     }
 
     private playerActionPromise(actionName: string, playerAction: (callback: Callback) => void): Promise<void> {

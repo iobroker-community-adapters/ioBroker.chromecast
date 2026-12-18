@@ -1,7 +1,7 @@
 import type { CastPlayerStatus, CastQueueItem } from '../types';
 import type { CastLogger } from './castLogger';
 import { MediaInfo, type MediaInfoItem } from './mediaInfo';
-import type { PersistentPlayer } from './persistentPlayer';
+import type { LoadKind, PersistentPlayer } from './persistentPlayer';
 
 /** Playlists are included in status messages, which have to stay below 64K */
 const MAX_PLAYLIST_SIZE = 50000;
@@ -33,7 +33,7 @@ export class Playlist {
     }
 
     /** Reads the URL (a media file, a stream or a playlist) and loads its items as the new queue of the device */
-    addUrlPromise(url: string, options?: PlayOptions): Promise<void> {
+    addUrlPromise(url: string, options?: PlayOptions, kind?: LoadKind): Promise<void> {
         const mediaInfo = new MediaInfo(this.name, url, this.log);
 
         const playlistPromise = mediaInfo
@@ -48,7 +48,7 @@ export class Playlist {
             });
 
         return Promise.all([this.player.getDefaultPlayerPromise(), playlistPromise]).then(([player, list]) =>
-            player.queueLoadPromise(list, { startIndex: 0, repeatMode: 'REPEAT_OFF' }),
+            player.queueLoadPromise(list, { startIndex: 0, repeatMode: 'REPEAT_OFF' }, kind),
         );
     }
 
