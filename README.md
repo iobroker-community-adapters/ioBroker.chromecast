@@ -88,6 +88,9 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
   ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (GermanBluefox) Log the URL sent to the device and the result of the load request (#612)
+
 ### 4.3.1 (2026-12-13)
 - (GermanBluefox) Fixed: the volume of an announcement was reset immediately when nothing was playing (#330)
 - (meistermopper) README: document how to disable unwanted Cast devices (e.g. HEOS) [#377]
