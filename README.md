@@ -89,6 +89,7 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (GermanBluefox) Log the URL sent to the device and the result of the load request (#612)
 
 ### 4.3.1 (2026-12-13)
