@@ -9,7 +9,7 @@
     "Name": "Nom",
     "IP address": "Adresse IP",
     "Port": "Port",
-    "Type": "Type",
+    "Type": "Taper",
     "Cannot use web server with authentication": "Impossible d'utiliser un serveur web avec authentification",
     "Cannot use web server only on localhost": "Impossible d'utiliser un serveur web uniquement sur localhost"
 }
