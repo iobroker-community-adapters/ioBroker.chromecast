@@ -6,7 +6,7 @@
     "Web server IP": "IP вебсервера",
     "The adapter finds Google Cast devices in the same subnet via mDNS. Devices in other subnets can be added here by hand.": "Адаптер знаходить пристрої Google Cast у тій самій підмережі через mDNS. Пристрої в інших підмережах можна додати тут вручну.",
     "Found devices get their MAC address as ID, devices added by hand the name entered here.": "Знайдені пристрої отримують як ID свою MAC-адресу, додані вручну — вказане тут ім’я.",
-    "Name": "Ім’я",
+    "Name": "Ім'я",
     "IP address": "IP-адреса",
     "Port": "Порт",
     "Type": "Тип",
