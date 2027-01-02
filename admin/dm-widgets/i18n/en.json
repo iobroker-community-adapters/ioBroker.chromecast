@@ -9,11 +9,11 @@
     "chromecastdm_play": "Play",
     "chromecastdm_pause": "Pause",
     "chromecastdm_stop": "Stop",
-    "chromecastdm_prev": "Previous",
-    "chromecastdm_next": "Next",
+    "chromecastdm_prev": "Previous track",
+    "chromecastdm_next": "Next track",
     "chromecastdm_volume": "Volume",
     "chromecastdm_mute": "Mute",
-    "chromecastdm_unmute": "Unmute",
+    "chromecastdm_unmute": "Unmute audio",
     "chromecastdm_nothing": "Nothing is playing",
     "chromecastdm_noDevice": "Choose a Cast device in the settings",
     "chromecastdm_notFound": "Cast device not found",
@@ -22,10 +22,10 @@
     "chromecastdm_paused": "Paused",
     "chromecastdm_buffering": "Loading",
     "chromecastdm_idle": "Idle",
-    "chromecastdm_showSkip": "Show previous / next",
+    "chromecastdm_showSkip": "Show previous / next track",
     "chromecastdm_accent": "Accent color",
     "chromecastdm_accentHelp": "Color of the slider and of the active button; empty: the color of the theme",
     "chromecastdm_deviceHelp": "A Cast device or speaker group of an instance of the adapter",
     "chromecastdm_nameHelp": "Empty: the name of the Cast device",
-    "chromecastdm_position": "Position"
+    "chromecastdm_position": "Playback position"
 }

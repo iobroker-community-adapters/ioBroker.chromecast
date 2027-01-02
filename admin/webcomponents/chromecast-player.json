@@ -6,7 +6,7 @@
         "en": "Cast player",
         "de": "Cast-Player",
         "ru": "Cast-плеер",
-        "pt": "Leitor Cast",
+        "pt": "Player Cast",
         "nl": "Cast-speler",
         "fr": "Lecteur Cast",
         "it": "Lettore Cast",
@@ -44,28 +44,28 @@
                 "label": {
                     "en": "Cast device",
                     "de": "Cast-Gerät",
-                    "ru": "Cast-устройство",
+                    "ru": "Устройство Cast",
                     "pt": "Dispositivo Cast",
                     "nl": "Cast-apparaat",
                     "fr": "Appareil Cast",
                     "it": "Dispositivo Cast",
                     "es": "Dispositivo Cast",
                     "pl": "Urządzenie Cast",
-                    "uk": "Cast-пристрій",
+                    "uk": "Пристрій Cast",
                     "zh-cn": "Cast 设备"
                 },
                 "help": {
                     "en": "A Cast device or speaker group of an instance of the adapter",
                     "de": "Ein Cast-Gerät oder eine Lautsprechergruppe einer Instanz des Adapters",
-                    "ru": "Cast-устройство или группа колонок экземпляра адаптера",
-                    "pt": "Um dispositivo Cast ou grupo de colunas de uma instância do adaptador",
+                    "ru": "Устройство Cast или группа динамиков экземпляра адаптера",
+                    "pt": "Um dispositivo Cast ou grupo de alto-falantes de uma instância do adaptador",
                     "nl": "Een Cast-apparaat of luidsprekergroep van een instantie van de adapter",
-                    "fr": "Un appareil Cast ou un groupe d’enceintes d’une instance de l’adaptateur",
-                    "it": "Un dispositivo Cast o un gruppo di altoparlanti di un’istanza dell’adattatore",
+                    "fr": "Un appareil Cast ou un groupe d'enceintes d'une instance de l'adaptateur",
+                    "it": "Un dispositivo Cast o un gruppo di altoparlanti di un'istanza dell'adattatore",
                     "es": "Un dispositivo Cast o grupo de altavoces de una instancia del adaptador",
                     "pl": "Urządzenie Cast lub grupa głośników instancji adaptera",
-                    "uk": "Cast-пристрій або група колонок екземпляра адаптера",
-                    "zh-cn": "适配器实例的 Cast 设备或扬声器组"
+                    "uk": "Пристрій Cast або група динаміків екземпляра адаптера",
+                    "zh-cn": "适配器某个实例中的 Cast 设备或扬声器组"
                 }
             },
             "title": {
@@ -86,15 +86,15 @@
                 "help": {
                     "en": "Empty: the name of the Cast device",
                     "de": "Leer: der Name des Cast-Geräts",
-                    "ru": "Пусто: имя Cast-устройства",
+                    "ru": "Пусто: имя устройства Cast",
                     "pt": "Vazio: o nome do dispositivo Cast",
                     "nl": "Leeg: de naam van het Cast-apparaat",
-                    "fr": "Vide : le nom de l’appareil Cast",
+                    "fr": "Vide : le nom de l'appareil Cast",
                     "it": "Vuoto: il nome del dispositivo Cast",
                     "es": "Vacío: el nombre del dispositivo Cast",
                     "pl": "Puste: nazwa urządzenia Cast",
-                    "uk": "Порожньо: назва Cast-пристрою",
-                    "zh-cn": "留空：Cast 设备的名称"
+                    "uk": "Порожньо: назва пристрою Cast",
+                    "zh-cn": "留空：使用 Cast 设备的名称"
                 }
             },
             "showCover": {
@@ -105,7 +105,7 @@
                     "de": "Cover anzeigen",
                     "ru": "Показывать обложку",
                     "pt": "Mostrar capa",
-                    "nl": "Hoes tonen",
+                    "nl": "Albumhoes tonen",
                     "fr": "Afficher la pochette",
                     "it": "Mostra copertina",
                     "es": "Mostrar carátula",
@@ -118,17 +118,17 @@
                 "type": "checkbox",
                 "default": true,
                 "label": {
-                    "en": "Show previous / next",
-                    "de": "Zurück / Weiter anzeigen",
-                    "ru": "Показывать «назад / вперёд»",
-                    "pt": "Mostrar anterior / seguinte",
-                    "nl": "Vorige / volgende tonen",
-                    "fr": "Afficher précédent / suivant",
-                    "it": "Mostra precedente / successivo",
-                    "es": "Mostrar anterior / siguiente",
-                    "pl": "Pokaż poprzedni / następny",
-                    "uk": "Показувати «назад / далі»",
-                    "zh-cn": "显示上一个 / 下一个"
+                    "en": "Show previous / next track",
+                    "de": "Vorherigen / nächsten Titel anzeigen",
+                    "ru": "Показывать предыдущий / следующий трек",
+                    "pt": "Mostrar faixa anterior / próxima",
+                    "nl": "Vorig / volgend nummer tonen",
+                    "fr": "Afficher piste précédente / suivante",
+                    "it": "Mostra brano precedente / successivo",
+                    "es": "Mostrar pista anterior / siguiente",
+                    "pl": "Pokaż poprzedni / następny utwór",
+                    "uk": "Показувати попередній / наступний трек",
+                    "zh-cn": "显示上一曲 / 下一曲"
                 }
             },
             "showVolume": {
@@ -153,28 +153,28 @@
                 "label": {
                     "en": "Accent color",
                     "de": "Akzentfarbe",
-                    "ru": "Цвет акцента",
+                    "ru": "Акцентный цвет",
                     "pt": "Cor de destaque",
                     "nl": "Accentkleur",
-                    "fr": "Couleur d’accent",
+                    "fr": "Couleur d'accentuation",
                     "it": "Colore di accento",
                     "es": "Color de acento",
                     "pl": "Kolor akcentu",
-                    "uk": "Колір акценту",
+                    "uk": "Акцентний колір",
                     "zh-cn": "强调色"
                 },
                 "help": {
                     "en": "Color of the slider and of the active button; empty: the color of the theme",
                     "de": "Farbe des Reglers und der aktiven Taste; leer: die Farbe des Themes",
                     "ru": "Цвет ползунка и активной кнопки; пусто: цвет темы",
-                    "pt": "Cor do controlo deslizante e do botão ativo; vazio: a cor do tema",
-                    "nl": "Kleur van de schuifregelaar en de actieve knop; leeg: de kleur van het thema",
+                    "pt": "Cor do controle deslizante e do botão ativo; vazio: a cor do tema",
+                    "nl": "Kleur van de schuifregelaar en van de actieve knop; leeg: de kleur van het thema",
                     "fr": "Couleur du curseur et du bouton actif ; vide : la couleur du thème",
                     "it": "Colore del cursore e del pulsante attivo; vuoto: il colore del tema",
                     "es": "Color del control deslizante y del botón activo; vacío: el color del tema",
                     "pl": "Kolor suwaka i aktywnego przycisku; puste: kolor motywu",
-                    "uk": "Колір повзунка та активної кнопки; порожньо: колір теми",
-                    "zh-cn": "滑块和活动按钮的颜色；留空：主题颜色"
+                    "uk": "Колір повзунка й активної кнопки; порожньо: колір теми",
+                    "zh-cn": "滑块和活动按钮的颜色；留空：使用主题颜色"
                 }
             }
         }

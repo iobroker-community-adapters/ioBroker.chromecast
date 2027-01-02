@@ -10,6 +10,6 @@
     "IP address": "IP address",
     "Port": "Port",
     "Type": "Type",
-    "Cannot use web server with authentication": "Cannot use web server with authentication",
-    "Cannot use web server only on localhost": "Cannot use web server only on localhost"
+    "Cannot use web server with authentication": "Cast devices cannot use a web instance with authentication",
+    "Cannot use web server only on localhost": "Cast devices cannot use a web instance that listens only on localhost"
 }
